@@ -1,0 +1,72 @@
+<mxfile host="app.diagrams.net" modified="2026-12-09T17:36:00.000Z" agent="Mozilla/5.0" version="24.7.17" type="device">
+  <diagram id="uml-usecase-order" name="Use Case — Система заказа товара">
+    <mxGraphModel dx="1000" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="620" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- UML Frame -->
+        <mxCell id="frame" value="&lt;b&gt;Use Case Diagram&lt;/b&gt; [ Система заказа товара ]" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=310;height=34;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.4;fontSize=13;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="25" y="25" width="850" height="570" as="geometry" />
+        </mxCell>
+
+        <!-- Use Case 1: Выписать счет-фактуру -->
+        <mxCell id="uc_invoice" value="&lt;b&gt;Выписать&lt;br&gt;счет-фактуру&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.4;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="325" y="105" width="230" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Use Case 2: Оформить заказ (abstract -> bold italic) -->
+        <mxCell id="uc_order" value="&lt;b&gt;&lt;i&gt;Оформить заказ&lt;/i&gt;&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.4;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="325" y="275" width="230" height="54" as="geometry" />
+        </mxCell>
+
+        <!-- Use Case 3: Оформить заказ компьютера -->
+        <mxCell id="uc_order_pc" value="&lt;b&gt;Оформить заказ&lt;br&gt;компьютера&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.4;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="325" y="455" width="230" height="72" as="geometry" />
+        </mxCell>
+
+        <!-- Actor 1: Продавец (abstract -> bold italic) -->
+        <mxCell id="act_seller" value="&lt;b&gt;&lt;i&gt;Продавец&lt;/i&gt;&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.4;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="135" y="270" width="32" height="62" as="geometry" />
+        </mxCell>
+
+        <!-- Actor 2: Продавец компьютеров -->
+        <mxCell id="act_pc_seller" value="&lt;b&gt;Продавец&lt;br&gt;компьютеров&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.4;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="135" y="458" width="32" height="62" as="geometry" />
+        </mxCell>
+
+        <!-- Actor 3: Покупатель -->
+        <mxCell id="act_buyer" value="&lt;b&gt;Покупатель&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.4;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="735" y="270" width="32" height="62" as="geometry" />
+        </mxCell>
+
+        <!-- Association: Продавец -- Оформить заказ -->
+        <mxCell id="e_seller_order" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.3;" edge="1" parent="1" source="act_seller" target="uc_order">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Association: Покупатель -- Оформить заказ -->
+        <mxCell id="e_buyer_order" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.3;" edge="1" parent="1" source="act_buyer" target="uc_order">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Generalization: Продавец компьютеров -> Продавец -->
+        <mxCell id="e_gen_seller" value="" style="endArrow=block;endFill=0;endSize=12;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.3;" edge="1" parent="1" source="act_pc_seller" target="act_seller">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Generalization: Оформить заказ компьютера -> Оформить заказ -->
+        <mxCell id="e_gen_order" value="" style="endArrow=block;endFill=0;endSize=12;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.3;" edge="1" parent="1" source="uc_order_pc" target="uc_order">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Include: Оформить заказ --«include»--> Выписать счет-фактуру -->
+        <mxCell id="e_include" value="«include»" style="endArrow=open;endSize=11;dashed=1;dashPattern=8 6;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.3;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="uc_order" target="uc_invoice">
+          <mxGeometry x="0.1" y="38" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
